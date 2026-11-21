@@ -6,6 +6,7 @@
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
+[![ShellCheck](https://img.shields.io/github/actions/workflow/status/Alexander-merser/bash-guide/shellcheck.yml?branch=main&label=ShellCheck&logo=gnubash&logoColor=white&style=for-the-badge)](https://github.com/Alexander-merser/bash-guide/actions/workflows/shellcheck.yml)
 
 **Современное, полное и практическое руководство по Bash — от новичка до профессионала.**
 
