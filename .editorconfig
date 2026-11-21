@@ -1,0 +1,86 @@
+# ═══════════════════════════════════════════════════════════
+#  .editorconfig для bash-guide
+#  Поддерживается VS Code, IntelliJ, Sublime, Vim, Atom,
+#  Notepad++ и большинством современных редакторов.
+#  Документация: https://editorconfig.org
+# ═══════════════════════════════════════════════════════════
+
+# ─── Базовые настройки для всех файлов ──────────────────────
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# ─── Bash-скрипты ───────────────────────────────────────────
+[*.{sh,bash}]
+indent_style = space
+indent_size = 4
+# Shebang и heredoc не должны ломаться
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# ─── Markdown ───────────────────────────────────────────────
+[*.md]
+indent_style = space
+indent_size = 2
+# В markdown пробелы в конце строки = перенос строки (важно!)
+trim_trailing_whitespace = false
+insert_final_newline = true
+
+# ─── YAML / YML (CI, конфиги) ───────────────────────────────
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# ─── JSON ───────────────────────────────────────────────────
+[*.json]
+indent_style = space
+indent_size = 2
+
+# ─── TOML ───────────────────────────────────────────────────
+[*.toml]
+indent_style = space
+indent_size = 2
+
+# ─── INI / CONF ─────────────────────────────────────────────
+[*.{ini,conf,cfg}]
+indent_style = space
+indent_size = 2
+
+# ─── Makefile (табы обязательны!) ───────────────────────────
+[Makefile]
+indent_style = tab
+
+# ─── bats-тесты ─────────────────────────────────────────────
+[*.bats]
+indent_style = space
+indent_size = 4
+
+# ─── Crontab-примеры ────────────────────────────────────────
+[*.cron]
+indent_style = space
+indent_size = 2
+
+# ─── Dockerfile ─────────────────────────────────────────────
+[Dockerfile*]
+indent_style = space
+indent_size = 4
+
+# ─── Git-конфиги ────────────────────────────────────────────
+[.gitignore]
+indent_style = space
+indent_size = 2
+
+[.gitattributes]
+indent_style = space
+indent_size = 2
+
+# ─── GitHub workflows ───────────────────────────────────────
+[.github/**/*.yml]
+indent_style = space
+indent_size = 2

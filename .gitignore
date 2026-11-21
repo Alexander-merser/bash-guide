@@ -1,0 +1,125 @@
+# ═══════════════════════════════════════════════════════════
+#  .gitignore для bash-guide
+#  Правило: игнорируем всё, что генерируется, скачивается
+#  или является локальным для конкретной машины.
+# ═══════════════════════════════════════════════════════════
+
+# ─── Временные файлы скриптов ────────────────────────────────
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.*.sw?
+*.orig
+*.rej
+
+# ─── Логи и отчёты (из cookbook-рецептов) ────────────────────
+*.log
+sysreport-*.txt
+backup-*.tar.gz
+watchdog.log
+build-*.log
+
+# ─── Бэкапы из deploy.sh ─────────────────────────────────────
+*.prev-*
+
+# ─── Файлы, создаваемые при тестировании ─────────────────────
+people.csv
+data.json
+output.txt
+urls.txt
+test-*.sh
+!test-example.sh
+
+# ─── Корзина safe-rm.sh ──────────────────────────────────────
+.trash/
+
+# ─── Редакторы и IDE ─────────────────────────────────────────
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+*.iml
+.project
+.classpath
+
+# ─── Vim / Neovim ────────────────────────────────────────────
+*.swp
+*.swo
+.netrwhist
+.viminfo
+
+# ─── Emacs ───────────────────────────────────────────────────
+*~
+\#*\#
+.\#*
+
+# ─── OS-специфичное ──────────────────────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+.Trash-*
+*.kate-swp
+
+# ─── Окружение и секреты ─────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+config.local.sh
+!config.example.sh
+
+# ─── Python (для вспомогательных скриптов) ───────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ─── Node.js (для markdownlint, bats через npm) ──────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.bak
+.pnpm-debug.log*
+
+# ─── bats (тесты) ────────────────────────────────────────────
+*.bats.tmp
+tests/tmp/
+tests/fixtures/*.actual
+
+# ─── Архивы (если кто-то решит «упаковать» репо) ─────────────
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+!examples/**/*.tar.gz.example
+
+# ─── Прочее ──────────────────────────────────────────────────
+.cache/
+tmp/
+temp/
+*.pid
+*.sock
+.DS_Store?

@@ -1,0 +1,78 @@
+# ═══════════════════════════════════════════════════════════
+#  CI: проверка всех .sh файлов через ShellCheck
+#  Запускается на push в main и на любой PR.
+# ═══════════════════════════════════════════════════════════
+
+name: ShellCheck
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '**.sh'
+      - '**.bash'
+      - '.github/workflows/shellcheck.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - '**.sh'
+      - '**.bash'
+      - '.github/workflows/shellcheck.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    name: 🔍 Lint shell scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🔍 Run ShellCheck
+        uses: ludeeus/action-shellcheck@2.0.0
+        with:
+          scandir: '.'
+          ignore_paths: >-
+            ./.git
+            ./node_modules
+          severity: warning
+          additional_files: ''
+
+      - name: ✅ Success
+        if: success()
+        run: echo "::notice::All shell scripts passed ShellCheck 🎉"
+
+  syntax-check:
+    name: 🧪 Syntax check (bash -n)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🧪 Check syntax
+        run: |
+          set -euo pipefail
+          shopt -s globstar nullglob
+
+          failed=0
+          for file in **/*.sh **/*.bash; do
+            [[ -f "$file" ]] || continue
+            echo "→ $file"
+            if ! bash -n "$file"; then
+              echo "::error file=$file::Syntax error"
+              failed=1
+            fi
+          done
+
+          if (( failed )); then
+            echo "::error::Some scripts have syntax errors"
+            exit 1
+          fi
+          echo "::notice::Syntax check passed 🎉"
